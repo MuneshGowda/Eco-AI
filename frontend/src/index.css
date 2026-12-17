@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-mist font-sans text-abyss antialiased; }
+  h1, h2, h3 { @apply font-display; }
+  :focus-visible { outline: 2px solid #0E7C86; outline-offset: 2px; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl bg-white p-5 shadow-sm ring-1 ring-abyss/5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors; }
+  .btn-primary { @apply btn bg-tide text-white hover:bg-tide-600; }
+  .btn-ghost { @apply btn bg-white text-abyss ring-1 ring-abyss/10 hover:bg-tide-100; }
+  .input { @apply w-full rounded-xl border-0 bg-white px-3 py-2.5 text-sm ring-1 ring-abyss/15 focus:ring-2 focus:ring-tide; }
+}
+
+.leaflet-container { font-family: "DM Sans", system-ui, sans-serif; border-radius: 1rem; }
+
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.wave-drift { animation: drift 24s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .wave-drift { animation: none; } }
